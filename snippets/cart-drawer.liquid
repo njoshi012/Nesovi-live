@@ -168,7 +168,7 @@
               class="cart-drawer__summary"
               style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--gap-md);"
             >
-              {% render 'cart-summary' %}
+              {% render 'cart-summary', hide_discounts: true %}
             </div>
           </div>
         {%- endif -%}
