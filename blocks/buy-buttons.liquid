@@ -6,6 +6,12 @@
     assign product = collections.all.products.first
   endif
 
+  # Live section ids look like template--123__main, so match on 'main' (or the section type), not equality.
+  assign is_main_pdp = false
+  if request.page_type == 'product' and section.id contains 'main' or section.type == 'product-information'
+    assign is_main_pdp = true
+  endif
+
   assign variant = closest.product.selected_or_first_available_variant
   assign inventory_quantity = variant.inventory_quantity
   assign inventory_policy = variant.inventory_policy
@@ -38,7 +44,7 @@
 %}
 
 <span
-  class="buy-buttons-block buy-buttons-block--{{ block.id }}{% if request.page_type == 'product' and section.id == 'main' %} buy-buttons-block--pdp{% endif %}"
+  class="buy-buttons-block buy-buttons-block--{{ block.id }}{% if is_main_pdp %} buy-buttons-block--pdp{% endif %}"
   {{ block.shopify_attributes }}
 >
   {%- if product != blank -%}
@@ -101,7 +107,7 @@
         </div>
       {%- endform -%}
     </product-form-component>
-    {%- if section.id == 'main' -%}
+    {%- if is_main_pdp -%}
     {%- render 'pdp-tier-offers' -%}
     {%- capture custom_wa_text -%}Hello, I would like to enquire about customization & order for {{ product.title }} {{ shop.url }}{{ product.url }}{%- endcapture -%}
     <a
@@ -262,6 +268,9 @@
     font-size: 14px;
   }
 
+  .quick-add-modal__content .pdp-offers,
+  product-card .pdp-offers,
+  .product-card .pdp-offers,
   .quick-add-modal__content .customization-order-button,
   product-card .customization-order-button,
   .product-card .customization-order-button {
