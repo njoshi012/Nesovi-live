@@ -1,0 +1,125 @@
+{%- doc -%}
+  Buy more, save more offer card for the product page (display only; discounts live in Shopify admin).
+  Styled like the Black Friday offer card, in brand colours (burgundy #4c0f2e / rose #C19989 / cream).
+
+  @example
+  {% render 'pdp-tier-offers' %}
+{%- enddoc -%}
+
+<div class="pdp-offers">
+  <span class="pdp-offers__pill">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" stroke="currentColor" stroke-width="2"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    BUY MORE, SAVE MORE
+  </span>
+  <p class="pdp-offers__title">Shop more and unlock bigger rewards.</p>
+
+  <div class="pdp-offers__row">
+    <span class="pdp-offers__icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .6.2 1.1.6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM6.5 8A1.5 1.5 0 1 1 6.5 5a1.5 1.5 0 0 1 0 3Z"/></svg>
+    </span>
+    <span class="pdp-offers__text">
+      <strong>Above ₹999</strong>
+      <span>Get 10% OFF</span>
+    </span>
+    <span class="pdp-offers__tag">10% OFF</span>
+  </div>
+
+  <div class="pdp-offers__row">
+    <span class="pdp-offers__icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="4" rx="1" stroke="currentColor" stroke-width="2"/><path d="M5 12v8h14v-8M12 8v12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="pdp-offers__text">
+      <strong>Above ₹1499</strong>
+      <span>Get 20% OFF + Free Gift</span>
+    </span>
+    <span class="pdp-offers__tag">20% OFF + GIFT</span>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pdp-offers {
+    --offer-primary: #4c0f2e;
+    --offer-accent: #c19989;
+    --offer-bg: #f8f2e7;
+
+    width: 100%;
+    margin-block: 12px;
+    padding: 14px;
+    border: 1px solid var(--offer-primary);
+    border-radius: 14px;
+    background: var(--offer-bg);
+    box-sizing: border-box;
+  }
+
+  .pdp-offers__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--offer-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .pdp-offers__title {
+    margin: 10px 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1a1a1a;
+  }
+
+  .pdp-offers__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #0000000f;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .pdp-offers__row + .pdp-offers__row {
+    margin-top: 8px;
+  }
+
+  .pdp-offers__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--offer-accent);
+    color: var(--offer-primary);
+  }
+
+  .pdp-offers__text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #1a1a1a;
+  }
+
+  .pdp-offers__text strong {
+    font-size: 14px;
+  }
+
+  .pdp-offers__tag {
+    flex: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--offer-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+{% endstylesheet %}

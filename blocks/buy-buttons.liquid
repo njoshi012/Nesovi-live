@@ -102,6 +102,7 @@
       {%- endform -%}
     </product-form-component>
     {%- if section.id == 'main' -%}
+    {%- render 'pdp-tier-offers' -%}
     {%- capture custom_wa_text -%}Hello, I would like to enquire about customization & order for {{ product.title }} {{ shop.url }}{{ product.url }}{%- endcapture -%}
     <a
       class="customization-order-button"
