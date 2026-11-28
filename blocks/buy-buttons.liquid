@@ -38,7 +38,7 @@
 %}
 
 <span
-  class="buy-buttons-block buy-buttons-block--{{ block.id }}"
+  class="buy-buttons-block buy-buttons-block--{{ block.id }}{% if request.page_type == 'product' and section.id == 'main' %} buy-buttons-block--pdp{% endif %}"
   {{ block.shopify_attributes }}
 >
   {%- if product != blank -%}
@@ -89,12 +89,15 @@
               </span>
             </span>
           {%- endunless -%}
-          {% content_for 'block',
-            type: 'accelerated-checkout',
-            id: 'accelerated-checkout',
-            can_add_to_cart: can_add_to_cart,
-            form_obj: form
-          %}
+          {%- comment -%} "Buy it now" hidden on PDP so customers go via the cart drawer and add more items {%- endcomment -%}
+          {%- unless request.page_type == 'product' -%}
+            {% content_for 'block',
+              type: 'accelerated-checkout',
+              id: 'accelerated-checkout',
+              can_add_to_cart: can_add_to_cart,
+              form_obj: form
+            %}
+          {%- endunless -%}
         </div>
       {%- endform -%}
     </product-form-component>
@@ -233,6 +236,12 @@
 {% stylesheet %}
   .buy-buttons-block {
     width: 100%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .buy-buttons-block--pdp .product-form-buttons {
+      display: none;
+    }
   }
 
   .customization-order-button {
