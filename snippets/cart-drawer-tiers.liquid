@@ -227,7 +227,8 @@
   .cd-tiers__bar {
     position: relative;
     height: 52px;
-    margin: 0 4px;
+    /* Side room so the last milestone can be centred on the track end like the others. */
+    margin: 0 44px;
   }
 
   .cd-tiers__track {
@@ -262,8 +263,8 @@
 
   /* Keep the end milestones inside the track so the bar sits centred in the drawer. */
   .cd-tier--end {
-    align-items: flex-end;
-    transform: translateX(-100%);
+    align-items: center;
+    transform: translateX(-50%);
   }
 
   .cd-tier--start {
