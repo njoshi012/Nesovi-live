@@ -5,7 +5,7 @@
 <div class="cart__summary-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart__original-total-container cart-primary-typography">
-    {%- if cart.cart_level_discount_applications.size > 0 and hide_discounts != true -%}
+    {%- if cart.cart_level_discount_applications.size > 0 -%}
       <span class="cart__summary-item cart__original-total">
         <span class="cart__original-total-label">{{ 'content.cart_subtotal' | t }}</span>
         <span class="cart__original-total-value cart-secondary-typography">
@@ -49,16 +49,10 @@
   {% endif %}
 
   {%- liquid
-    if hide_discounts == true
-      assign raw_total = cart.original_total_price
-    else
-      assign raw_total = cart.total_price
-    endif
-
     if settings.currency_code_enabled_cart_total
-      assign total_price = raw_total | money_with_currency
+      assign total_price = cart.total_price | money_with_currency
     else
-      assign total_price = raw_total | money
+      assign total_price = cart.total_price | money
     endif
 
     assign total_compare_price = 0
@@ -73,7 +67,7 @@
       assign total_compare_price = total_compare_price | plus: line_compare_price
     endfor
 
-    if total_compare_price <= raw_total
+    if total_compare_price <= cart.total_price
       assign has_compare_price = false
     endif
 
