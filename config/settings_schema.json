@@ -2270,9 +2270,9 @@
         "id": "nesovi_upsell_limit",
         "label": "Max products to show",
         "min": 1,
-        "max": 6,
+        "max": 20,
         "step": 1,
-        "default": 3
+        "default": 20
       }
     ]
   },

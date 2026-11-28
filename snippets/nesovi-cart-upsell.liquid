@@ -1,6 +1,6 @@
 {%- liquid
   assign upsell_enabled = settings.nesovi_upsell_enable
-  assign upsell_limit = settings.nesovi_upsell_limit | default: 3
+  assign upsell_limit = settings.nesovi_upsell_limit | default: 20
   assign upsell_source = settings.nesovi_upsell_source | default: 'auto'
 
   assign collection_products = blank

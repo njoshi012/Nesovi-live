@@ -102,15 +102,40 @@
           el.hidden = true;
           return;
         }
-        fetch('/recommendations/products.json?product_id=' + cart.items[0].product_id + '&limit=' + (limit + 4))
+        // Shopify recommendations cap at 10 products, so top up from the full catalogue
+        // to reach the configured limit (up to 20).
+        var recs = fetch('/recommendations/products.json?product_id=' + cart.items[0].product_id + '&limit=10')
           .then(function (r) {
             return r.json();
           })
           .then(function (d) {
-            renderItems(el, d.products || []);
+            return d.products || [];
           })
           .catch(function () {
-            el.hidden = true;
+            return [];
+          });
+        recs
+          .then(function (products) {
+            if (products.length >= limit + 4) return products;
+            return fetch('/collections/all/products.json?limit=50')
+              .then(function (r) {
+                return r.json();
+              })
+              .then(function (d) {
+                var seen = products.map(function (p) {
+                  return p.id;
+                });
+                var extra = (d.products || []).filter(function (p) {
+                  return seen.indexOf(p.id) < 0;
+                });
+                return products.concat(extra);
+              })
+              .catch(function () {
+                return products;
+              });
+          })
+          .then(function (products) {
+            renderItems(el, products);
           });
       });
   }
