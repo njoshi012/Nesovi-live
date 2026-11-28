@@ -3120,7 +3120,7 @@
         "type": "text",
         "id": "prepaid_discount_banner_text",
         "label": "Discount banner text",
-        "default": "Additional ₹30 Off on prepaid orders."
+        "default": "Extra 10% Off on Prepaid Order"
       },
       {
         "type": "color",
