@@ -2779,7 +2779,7 @@
         "text_eNzpab": {
           "type": "text",
           "settings": {
-            "text": "<p>LIVE ON FLIPKART ✓ | REGISTERED BRAND ✓ | SECURE CHECKOUT ✓ | FAST DELIVERY ✓ | PARTIAL COD AVAILABLE ✓ </p>",
+            "text": "<p>REGISTERED BRAND ✓ | SECURE CHECKOUT ✓ | FAST DELIVERY ✓ | PARTIAL COD AVAILABLE ✓&nbsp;</p>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
